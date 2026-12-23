@@ -54,7 +54,7 @@ section[id] { scroll-margin-top: 84px; }      /* sections stop below the sticky 
 .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; transition: transform 0.15s, background 0.15s; } /* pill-shaped button base */
 .btn:hover { transform: translateY(-2px); }   /* small lift on hover */
 .btn-lg { padding: 16px 28px; font-size: 1.05rem; } /* bigger version */
-.btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 10px 24px rgba(31, 107, 69, 0.35); } /* solid blue button with a glow */
+.btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 10px 24px rgba(168, 50, 90, 0.35); } /* solid rose button with a soft rose glow */
 .btn-primary:hover { background: var(--accent-dark); color: var(--white); } /* darker on hover */
 .btn-ghost { border-color: rgba(255, 255, 255, 0.7); color: var(--white); } /* outlined button on dark */
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); } /* faint fill on hover */
