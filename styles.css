@@ -157,3 +157,56 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Service list tweaks ===== */
 .svc-desc { display: block; flex-basis: 100%; color: var(--soft); font-size: 0.95rem; margin-top: 4px; } /* one-line description under each service */
 .price-list li { flex-wrap: wrap; } /* lets the description drop to its own line */
+
+/* ===== Pich's own look: a nail-tip color display ===== */
+.pich { --ink: #2B1F24; --nude: #D9A99B; --blush: #F3DCD6; --milk: #FBF3F1; --lacquer: #9E2B4A; --chrome: linear-gradient(135deg, #F4F4F6, #B9BCC6 40%, #FFFFFF 55%, #9EA2AE); --display: 'Gloock', Georgia, serif; background: var(--milk); } /* milky nude base, one lacquer red */
+.pich h1, .pich h2, .pich .logo { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; } /* glossy high-contrast display serif */
+.pich .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); } /* big headline */
+.pich h2 { color: var(--ink); } /* ink headings on light bands */
+.pich .visit h2 { color: #fff; } /* white on the dark visit band */
+.pich .hero-shade { background: linear-gradient(90deg, rgba(43, 31, 36, 0.9) 0%, rgba(43, 31, 36, 0.5) 45%, rgba(43, 31, 36, 0.05) 75%), linear-gradient(0deg, rgba(43, 31, 36, 0.95) 0%, rgba(43, 31, 36, 0) 55%); } /* soft ink shade */
+.pich .site-header, .pich .visit { background-color: var(--ink); } /* ink header and visit band */
+.pich .flag-stripe { height: 8px; background: var(--chrome); } /* a strip of chrome powder finish */
+.pich .eyebrow, .pich .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--lacquer); } /* plain lacquer-red labels */
+.pich .eyebrow-light { color: var(--nude); } /* nude labels on dark */
+.pich .logo span { color: var(--nude); } /* nude line under the name */
+
+/* The services sit on a nail-tip display, one painted tip each */
+.pich .prices { background-color: var(--blush); color: var(--ink); } /* blush nude band, light this time */
+.pich .prices h2 { color: var(--ink); } /* ink heading */
+.pich .prices .eyebrow-light { color: var(--lacquer); } /* red label on blush */
+.pich .price-list li { position: relative; display: block; padding: 18px 0 18px 64px; border-bottom: 1px solid rgba(43, 31, 36, 0.15); } /* one row per service with room for the tip */
+.pich .price-list li::before { content: ""; position: absolute; left: 8px; top: 16px; width: 34px; height: 48px; border-radius: 17px 17px 6px 6px; background: var(--tip); box-shadow: inset 0 0 0 1px rgba(43, 31, 36, 0.12), 0 4px 10px rgba(43, 31, 36, 0.15); } /* the painted nail tip */
+.pich .price-list li::after { content: ""; position: absolute; left: 15px; top: 21px; width: 7px; height: 20px; border-radius: 4px; background: rgba(255, 255, 255, 0.55); } /* the gloss shine on each tip */
+.pich .price-list li:nth-child(1) { --tip: var(--lacquer); } /* gel manicure: lacquer red */
+.pich .price-list li:nth-child(2) { --tip: #E9B8A9; } /* spa pedicure: soft peach */
+.pich .price-list li:nth-child(3) { --tip: linear-gradient(180deg, #FFFFFF 0 30%, #F1CFCB 30%); } /* acrylics: pink and white French tip */
+.pich .price-list li:nth-child(4) { --tip: var(--chrome); } /* nail art: chrome */
+.pich .price-list li:nth-child(5) { --tip: var(--nude); } /* Russian manicure: clean nude */
+.pich .price-list .name { font-family: var(--display); font-weight: 400; font-size: 1.4rem; } /* service names in the display serif */
+.pich .svc-desc, .pich .prices .price-note { color: #5C4A50; } /* readable grey-rose text on blush */
+.pich .cut-img { border-radius: 999px 999px 24px 24px; box-shadow: 0 24px 50px rgba(43, 31, 36, 0.25); } /* the photo shaped like a long almond nail */
+
+/* Quiet panels, ink buttons */
+.pich .service-card, .pich .fact, .pich .steps li, .pich .review { border: 0; box-shadow: none; border-radius: 14px; } /* plain panels */
+.pich .service-card { background: #fff; } /* white cards on milk */
+.pich .service-card:hover { transform: none; } /* no hover lift */
+.pich .btn-primary { background: var(--ink); box-shadow: none; } /* ink button */
+.pich .btn-primary:hover { background: var(--lacquer); } /* lacquer red on hover */
+.pich .hero .btn-primary, .pich .site-header .btn-primary, .pich .visit .btn-primary { background: var(--blush); color: var(--ink); } /* blush buttons on dark */
+.pich .steps li::before { background: var(--lacquer); } /* red number disc */
+.pich .review::before { color: #B8862F; } /* deep gold stars */
+.pich .text-link { color: var(--lacquer); } /* red links */
+.pich .phone { color: var(--nude); } /* nude phone number on dark */
+.pich .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.pich .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .pich .action-bar { display: grid; grid-template-columns: 1.3fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .pich .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--ink); } /* ink Directions */
+  .pich .action-bar .action-main { background: var(--lacquer); } /* lacquer red Call button */
+  .pich { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .pich .hero .btn-row { display: none; } /* the bottom bar already has these */
+}
