@@ -3,31 +3,40 @@
 <head>
   <meta charset="utf-8">                                                       <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones -->
-  <title>Nails By Pich, New Windsor NY | Concept by Guerz</title>              <!-- tab title -->
-  <meta name="description" content="Concept homepage for Nails By Pich, a small family nail salon at 673 Little Britain Rd in New Windsor, NY. Gel manicures, spa and Volcano pedicures, acrylics and nail art. 4.9 stars from 56 Google reviews."> <!-- search snippet -->
+  <title>Nails By Pich | Nail Salon in New Windsor, NY (concept by Guerz)</title>              <!-- tab title -->
+  <meta name="description" content="Gel manicures, spa and Volcano pedicures, acrylics and nail art at 673 Little Britain Rd, New Windsor, NY. Family-run. Call 845-923-3449."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Mulish:wght@400;700&display=swap" rel="stylesheet"> <!-- round wide Unbounded for headings, Mulish to read -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "NailSalon",
-    "name": "Nails By Pich",
+    "name": "Nails By Pich", "description": "Gel manicures, spa and Volcano pedicures, acrylics and nail art at 673 Little Britain Rd, New Windsor, NY. Family-run. Call 845-923-3449.", "image": "https://pich.guerz.lol/images/og.jpg", "url": "https://pich.guerz.lol/",
     "telephone": "+1-845-923-3449",
     "address": { "@type": "PostalAddress", "streetAddress": "673 Little Britain Rd, Ste 400", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
     "geo": { "@type": "GeoCoordinates", "latitude": 41.4902742, "longitude": -74.061617 },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00" }
-    ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.9, "reviewCount": 56 }
+    ]
   }
   </script> <!-- facts for search engines and maps -->
+  <link rel="canonical" href="https://pich.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="Nails By Pich | Nail Salon in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Gel manicures, spa and Volcano pedicures, acrylics and nail art at 673 Little Britain Rd, New Windsor, NY. Family-run. Call 845-923-3449."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://pich.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://pich.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A hand with painted nails"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the salon's official site. The hand and polish are drawn in code.</p> <!-- honest banner -->
+  <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard shortcut past the header -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the salon's official site. The hand and polish are drawn in code.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main">Nails <i>by</i> Pich</a>                          <!-- name -->
@@ -40,12 +49,12 @@
     <a class="btn btn-pink" href="tel:+18459233449">Call 845-923-3449</a>           <!-- phone -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: paint the nails -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Nailed it.</h1>                                          <!-- borrowed from a review -->
-        <p class="hint" id="hint">Pick a color, then swipe across each nail.</p>    <!-- what to do -->
+        <p class="hint" id="hint" role="status">Pick a color, then swipe across each nail.</p>    <!-- what to do -->
         <div class="rack" role="radiogroup" aria-label="Polish color">             <!-- polish bottles -->
           <button type="button" class="bottle" role="radio" aria-checked="true" data-color="ballet"><span>Ballet</span></button>
           <button type="button" class="bottle" role="radio" aria-checked="false" data-color="lilac"><span>Lilac</span></button>
@@ -61,7 +70,7 @@
         <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
         <p class="lede">A small, family-run salon on Little Britain Road. Clean, careful, and people drive in from out of town for it.</p>
       </div>
-      <canvas id="hand" aria-label="A hand with five bare nails. Pick a color and swipe across each nail to paint it."></canvas> <!-- the hand -->
+      <canvas role="img" id="hand" aria-label="A hand with five bare nails. Pick a color and swipe across each nail to paint it."></canvas> <!-- the hand -->
     </section>
 
     <!-- THE MENU -->
@@ -114,13 +123,13 @@
       </div>
       <table class="week">                                                              <!-- hours; today gets highlighted -->
         <caption>Hours</caption>
-        <tr data-days="1"><th>Monday</th><td>9 AM to 7 PM</td></tr>
-        <tr data-days="2"><th>Tuesday</th><td>9 AM to 7 PM</td></tr>
-        <tr data-days="3"><th>Wednesday</th><td>9 AM to 7 PM</td></tr>
-        <tr data-days="4"><th>Thursday</th><td>9 AM to 7 PM</td></tr>
-        <tr data-days="5"><th>Friday</th><td>9 AM to 7 PM</td></tr>
-        <tr data-days="6"><th>Saturday</th><td>9 AM to 6 PM</td></tr>
-        <tr data-days="0"><th>Sunday</th><td>Closed</td></tr>
+        <tr data-days="1"><th scope="row">Monday</th><td>9 AM to 7 PM</td></tr>
+        <tr data-days="2"><th scope="row">Tuesday</th><td>9 AM to 7 PM</td></tr>
+        <tr data-days="3"><th scope="row">Wednesday</th><td>9 AM to 7 PM</td></tr>
+        <tr data-days="4"><th scope="row">Thursday</th><td>9 AM to 7 PM</td></tr>
+        <tr data-days="5"><th scope="row">Friday</th><td>9 AM to 7 PM</td></tr>
+        <tr data-days="6"><th scope="row">Saturday</th><td>9 AM to 6 PM</td></tr>
+        <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
       </table>
       <iframe class="map" title="Map to Nails By Pich" loading="lazy" src="https://www.google.com/maps?q=Nails+By+Pich,+673+Little+Britain+Rd,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
     </section>
@@ -131,7 +140,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Finger tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted hidden></video>                                  <!-- camera feed for finger mode, never shown -->
-  <script src="js/polish.js?v=20261225b"></script>                                  <!-- the hand, the polish, the open badge -->
+  <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>                                  <!-- camera feed for finger mode, never shown -->
+  <script src="js/polish.js?v=20261225c"></script>                                  <!-- the hand, the polish, the open badge -->
 </body>
 </html>

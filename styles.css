@@ -118,3 +118,11 @@ h2 { font-size: clamp(30px, 4vw, 50px); }                      /* section headin
   .people, .swatches { grid-template-columns: 1fr 1fr; }       /* two across */
   .visit { grid-template-columns: 1fr; }                       /* one column */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 60; padding: 12px 16px; background: #111; color: #fff; font-weight: 700; } /* tucked away */
+.skip:focus { left: 8px; }                                    /* slides in for keyboards */
+@media (max-width: 430px) { .people, .swatches { grid-template-columns: 1fr; } .person { padding: 16px; } } /* narrow phones and 400% zoom: wrap instead of running off the edge */

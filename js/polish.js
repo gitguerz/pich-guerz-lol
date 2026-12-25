@@ -77,7 +77,7 @@ function measure() {                                                 // how much
     if (n.cover < .95) all = false;
   });
   if (all && !done) { done = true; hint.textContent = 'Nailed it. Now let Maria, Joanna or Pich do yours for real.'; } // the payoff
-  else if (!done) { const n = nails.filter(n => n.cover >= .95).length; if (n) hint.textContent = `${n} of 5. Keep swiping.`; } // progress
+  else if (!done) { const n = nails.filter(n => n.cover >= .95).length; const msg = `${n} of 5. Keep swiping.`; if (n && hint.textContent !== msg) hint.textContent = msg; } // progress
 }
 function local(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; } // event to CSS pixels
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); painting = true; last = local(e); stroke(last, last); }); // brush down
@@ -91,6 +91,12 @@ bottles.forEach(b => b.addEventListener('click', () => {             // pick a p
   if (done) { pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.clearRect(0, 0, paint.width, paint.height); done = false; nails.forEach(n => { n.cover = 0; n.glossAt = 0; }); } // after a full set, a new color starts fresh
   hint.textContent = `${b.textContent.trim()}. Swipe across each nail.`; // say which
 }));
+const setStop = () => bottles.forEach(b => { b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1; }); // Tab lands on the chosen color only
+bottles.forEach((b, i) => { b.addEventListener('click', setStop); b.addEventListener('keydown', e => { // arrow keys move through the colors, like any radio group
+  const go = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!go) return; // only arrows
+  e.preventDefault(); const next = bottles[(i + go + bottles.length) % bottles.length]; next.click(); next.focus(); // pick it and move there
+}); });
+setStop();                                                           // set it up
 
 // ---------- "Paint them for me": three strokes a nail, the way they're taught ----------
 let auto = null;                                                     // the automatic brush, when running
@@ -155,10 +161,10 @@ handBtn.addEventListener('click', async () => {                      // "Use my 
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // on
     hint.textContent = 'Your fingertip is the brush. Sweep it over the nails.'; // new instruction
     watch(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; }      // no camera or no permission
+  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera or no permission
 });
 function watch(video) {                                              // follow the index fingertip
   if (!camOn) return;
@@ -171,7 +177,7 @@ function watch(video) {                                              // follow t
 function stopCam() {                                                 // camera off
   camOn = false; last = null; cursor = null; const v = document.getElementById('cam');
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Use my finger'; // back to start
+  v.srcObject = null; handBtn.textContent = 'Use my finger'; // back to start
 }
 
 // ---------- loop ----------
