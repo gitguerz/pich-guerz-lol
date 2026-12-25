@@ -184,8 +184,8 @@ requestAnimationFrame(frame);                                        // go
 (function openState() {
   const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); // salon time
   const d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(); // weekday, minutes since midnight
-  const HOURS = { 1: [540, 1140], 2: [540, 1140], 3: [540, 1140], 4: [540, 1140], 6: [540, 1080] }; // Mon to Thu 9 to 7, Sat 9 to 6; Friday: call ahead
+  const HOURS = { 1: [540, 1140], 2: [540, 1140], 3: [540, 1140], 4: [540, 1140], 5: [540, 1140], 6: [540, 1080] }; // Mon to Fri 9 to 7, Sat 9 to 6, Sunday closed
   const badge = document.getElementById('open-badge'), h = HOURS[d];
-  if (h && m >= h[0] && m < h[1]) { badge.classList.add('is-open'); badge.textContent = 'Open now'; } else badge.textContent = d === 5 ? 'Call ahead today' : 'Closed now'; // open or not
+  if (h && m >= h[0] && m < h[1]) { badge.classList.add('is-open'); badge.textContent = 'Open now'; } else badge.textContent = 'Closed now'; // open or not
   document.querySelectorAll('.week tr').forEach(r => { if (r.dataset.days === String(d)) r.classList.add('is-today'); }); // today
 })();
